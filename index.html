@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MARTIN RP</title>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+/* Шапка, вкладки, крошки, блоки разделов + боковая колонка */
+:root{color-scheme:dark;--bg:#17151f;--card:#201d2b;--alt:#292537;--line:#3a3450;--fg:#ebe8f4;--mut:#a39db8;--acc:#7a62ae;--link:#c3b1ee}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:linear-gradient(115deg,#2b2242,#56437f 60%,#201d2b);padding-block:26px}
+header .wrap,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:900;font-style:italic;letter-spacing:.03em;color:#fff;text-decoration:none}.logo b{color:#cdbcf5}
+nav{background:var(--card);border-bottom:2px solid var(--acc)}
+nav .wrap{display:flex;flex-wrap:wrap}
+nav a{padding:11px 14px;color:var(--fg);text-decoration:none;font-weight:600}nav a.on{background:var(--acc);color:#fff}
+a{color:var(--link);text-decoration:none}
+main{padding-block:14px 40px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:14px;overflow:hidden}
+.box>h2{margin:0;padding:10px 14px;font-size:14px;background:var(--alt);border-bottom:2px solid var(--acc)}
+.row{display:flex;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);color:inherit}
+.row:first-of-type{border-top:0}a.row:hover{background:var(--alt)}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:12.5px}
+.ico{flex:none;width:40px;height:40px;border-radius:8px;background:#7a62ae33;display:grid;place-items:center;font-size:19px}
+.av{flex:none;width:40px;height:40px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--c) 22%,#111);color:#fff;border:1px solid var(--c)}
+.av.big{width:92px;height:92px;font-size:38px}
+.nick{font-weight:800;color:color-mix(in srgb,var(--c) 55%,#fff)}
+.ban{display:inline-block;max-width:100%;padding:1px 9px;margin:2px 3px 2px 0;border-radius:999px;font-size:11px;line-height:1.6;font-weight:900;text-align:center;overflow-wrap:anywhere;color:#fff;background:var(--c)}
+.ok{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:5px;border-radius:50%;background:#e0b21c;color:#1c1600;font:900 10px/1 system-ui;vertical-align:-2px}
+.fx-dark{--g:linear-gradient(90deg,#6e2138,#57306a,#30406f,#24584a,#6b3a24,#6e2138);--t:8s}
+.fx-fast{--g:linear-gradient(90deg,#8a3a44,#8a5a26,#76702a,#356b45,#2b6672,#3f4f8c,#6b3f86,#8a3a44);--t:5s}
+.fx-rain{--g:linear-gradient(90deg,#8a3a44,#8a5a26,#76702a,#356b45,#2b6672,#3f4f8c,#6b3f86,#8a3a44);--t:9s}
+.nick[class*=fx-]{background:var(--g) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.7);animation:flow var(--t) linear infinite}
+.ban[class*=fx-]{color:#fff;text-shadow:0 1px 2px #000;background:var(--g) 0 0/200% 100%;animation:flow var(--t) linear infinite}
+/* синий перелив модератора форума и фиолетово-сине-голубой администратора */
+.fx-mod{--g:linear-gradient(90deg,#0e1a45,#1a2f72,#2350a8,#4a93d6,#2350a8,#1a2f72,#0e1a45);--t:7s}
+.fx-adm{--g:linear-gradient(90deg,#5b2a9e,#3b45b8,#2373c4,#2aa6c9,#8a4fc4,#5b2a9e);--t:6s}
+/* снег */
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}
+#snow i{position:absolute;top:-20px;font-style:normal;color:#dceaff;animation:fall linear infinite}
+.ban{white-space:nowrap}
+@keyframes fall{to{transform:translate(30px,calc(100vh + 40px)) rotate(240deg)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+@keyframes flow{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){[class*=fx-]{animation:none!important}}
+.roleset{display:flex;flex-wrap:wrap;gap:8px}.roleset button{border-radius:999px;font-size:12px;font-weight:800;padding:3px 11px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-right:6px;font-size:11px;font-weight:700}
+.post{display:flex;flex-wrap:wrap;border-top:1px solid var(--line)}
+.who{width:190px;flex-grow:0;padding:12px;background:var(--alt);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.txt{flex:1;min-width:200px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){.who{width:100%;flex-direction:row;flex-wrap:wrap}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+button,input,select,textarea{font:inherit;color:var(--fg);background:var(--alt);border:1px solid var(--line);border-radius:4px;padding:7px 11px}
+button{cursor:pointer}button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+input,textarea{width:100%}select{max-width:100%}
+form{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.note{padding:10px 14px}.new{background:#7a62ae2e}td{overflow-wrap:anywhere}.q{display:block;border-left:3px solid var(--acc);padding-left:8px;color:var(--mut)}.sig{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px;color:var(--mut);font-size:12px}.on-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4caf7a;margin-right:5px}.dot.off{background:#6c6782}.small{padding:3px 9px;font-size:12px;margin:8px 6px 0 0}
+img.pic{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.chip{display:flex;align-items:center;gap:9px;background:#0004;border-color:#fff3;border-radius:999px;padding:5px 14px 5px 5px;color:#fff;text-align:left}
+.chip .av{width:34px;height:34px;border-radius:50%}
+.acc{position:relative}.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0008;overflow:hidden}
+.menu a,.menu button{display:block;width:100%;text-align:left;padding:10px 14px;background:none;border:0;border-radius:0;color:var(--fg)}.menu a:hover,.menu button:hover{background:var(--alt)}
+.line{display:flex;flex-wrap:wrap;column-gap:4px;row-gap:2px;padding:10px 14px}
+.nk{background:none;border:0;padding:1px 2px}.nk:hover{text-decoration:underline}
+#mini{position:fixed;z-index:30;width:220px;background:var(--card);border:1px solid var(--acc);border-radius:10px;box-shadow:0 8px 28px #000a;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow-wrap:anywhere}
+#mini .av{width:64px;height:64px;font-size:28px;border-radius:50%}
+.big-btn{padding:10px 18px}
+label{display:block}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 10px;border-top:1px solid var(--line);text-align:left}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#home">MARTIN <b>RP</b></a><div class="bar" id="account"></div></div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap"><div class="acts" id="crumbs"></div><div class="cols"><div id="view"></div><aside id="side"></aside></div></main>
+<div class="wrap"><div id="online"></div></div>
+<div id="mini" hidden></div>
+<div id="snow" aria-hidden="true"></div>
+<script>
+// [название, цвет, уровень прав, что даёт, эффект]; чем ниже в списке, тем выше роль
+const R=[['Игрок','#565c6e',0,'Темы, ответы, стены профилей'],
+['Лидер фракции','#5b438c',0,'Метка лидера'],
+['Хелпер','#735a40',1,'Мут игроков'],
+['Модератор','#2f558f',2,'Удаление сообщений, закрытие тем'],
+['Администратор','#2f558f',3,'Закрепление, жалобы и заявления, журнал'],
+['Куратор семей','#6d3f8c',3,'Права администратора'],
+['Ст. администратор','#343f85',4,'Бан, удаление тем'],
+['Зам. главного администратора','#27683f',5,'Права ст. администратора'],
+['Главный администратор','#8a2b35',6,'Новости и правила'],
+['Команда Discord','#2c647a',0,'Роль Discord'],
+['Зам. директора Discord','#2c647a',0,'Роль Discord'],
+['Директор Discord','#2c647a',0,'Роль Discord'],
+['Спецадмин','#6e2138',7,'Права главного администратора','fx-dark'],
+['Команда проекта','#8a3a6b',8,'Все серверы, открытие и закрытие серверов','fx-fast'],
+['Руководитель проекта','#8a5a1e',9,'Права команды проекта','fx-rain'],
+['Основатель','#7d661a',10,'Всё, выдача ролей и галочки'],
+['Модератор форума','#1c3f8f',6.5,'Права главного администратора на всех серверах','fx-mod'],
+['Админ форума','#5a3fc0',10,'Все права основателя и галочка','fx-adm']];
+const TOP=15,FMOD=16,FADM=17,
+// старшинство от младшей роли к старшей (номера в R не меняются, чтобы не сбить уже выданные роли)
+ORDER=[0,1,2,3,4,5,6,7,8,9,10,11,FMOD,12,13,14,FADM,TOP],lv=r=>ORDER.indexOf(r),byRank=(a,b)=>lv(rank(b))-lv(rank(a)),BOSSES=[{id:3,n:'Martin_CoFounder',h:'4cd64d2a7d30a5c8da1cb8eebf2938712ef75c6619d2ed460526b9373a05dfd8'}],isBoss=id=>BOSSES.some(b=>b.id===id);
+const rank=u=>isBoss(u.id)?TOP:u.roles.filter(r=>r!==TOP).reduce((a,r)=>lv(r)>lv(a)?r:a,0);
+const pw=u=>R[rank(u)][2];
+const paint=i=>`class="nick ${R[i][4]||''}" style="--c:${R[i][1]}"`;
+const pill=i=>`<span class="ban ${R[i][4]||''}" style="--c:${R[i][1]}">${R[i][0]}</span>`;
+const SRV=['Москва','Петербург','Казань','Сочи','Новосибирск','Владивосток'];
+const SEC={snews:['📢','Новости сервера',3],cplp:['⚠️','Жалобы на игроков',0,1],cpla:['🛡️','Жалобы на администрацию',0,1],lead:['👑','Заявления на лидера',0,1],adm:['📝','Заявления в администрацию',0,1],bio:['📖','RP-биографии',0,1],org:['🏛️','Организации и фракции',0],trade:['💰','Торговля',0]};
+const GLOB={news:['📰','Новости проекта',6],rules:['📜','Правила проекта',6],talk:['💬','Свободное общение',0]};
+function seed(){const now=Date.now();return{users:[],closed:[],log:[],topics:[
+{id:2,k:'rules',by:1,title:'Общие правила',pin:1,lock:1,at:now,posts:[{by:1,text:'1. Уважайте других.\n2. Без спама и флуда.\n3. Жалобы только с доказательствами.',at:now}]}]}}
+let db,me=0,armed='';
+try{db=JSON.parse(localStorage.getItem('martin2'));me=+localStorage.getItem('martin2-me')||0}catch(e){}
+if(!db)db=seed();
+const demo=()=>{if(db.demo)return;db.demo=1;const now=Date.now();
+[['Ivan_Petrov',0,0],['Daria_Sokolova',0,1],['Max_Orlov',1,0],['Kira_Volkova',2,0],['Oleg_Smirnov',3,1],['Anna_Belova',4,0],['Roman_Zaitsev',5,2],['Elena_Morozova',6,0],['Denis_Kuznetsov',7,3],['Sergey_Volkov',8,4],['Alina_Frost',9,0],['Nikita_Gromov',10,0],['Vera_Lisova',11,0],['Artem_Severov',12,5],['Polina_Star',13,0],['Kirill_Don',14,0]].forEach(([n,role,srv],i)=>{if(!db.users.some(x=>x.n.toLowerCase()===n.toLowerCase()))db.users.push({id:101+i,n,roles:role?[role]:[],ok:role>=13,s:srv,at:now,about:'Демо-участник.',wall:[],demo:1})});
+const add=(id,k,by,title,text,re,pin)=>{if(U(by))db.topics.push({id,k,by,title,pin,st:sec(k)[3]?'На рассмотрении':'',at:now,posts:[{by,text,at:now},...re.filter(x=>U(x[0])).map(x=>({by:x[0],text:x[1],at:now}))]})};
+add(2001,'news',110,'Добро пожаловать на MARTIN RP','Форум открыт. Прочитайте правила и расскажите о себе.',[[101,'Привет всем!']],1);
+add(2002,'talk',102,'Давайте знакомиться','Напишите, на каком вы сервере.',[[101,'Я на Москве.'],[104,'Тоже Москва.']]);
+add(2003,'0.bio',101,'RP-биография Ivan Petrov','Имя: Иван Петров\nГород: Москва\nИстория: приехал в столицу искать работу.',[]);
+add(2004,'0.org',103,'Набор в семью Орловых','Ищем активных игроков.',[])};
+const fix=()=>{for(const f of BOSSES){db.users.forEach(x=>{if(x.id!==f.id&&x.n.toLowerCase()===f.n.toLowerCase()){x.key=x.key||x.n;x.n=x.n.slice(0,17)+'_2'}});
+let b=db.users.find(u=>u.id===f.id);if(!b){b={id:f.id,ok:true,s:-1,at:Date.now(),about:'Основатель MARTIN RP.',wall:[]};db.users.push(b)}
+Object.assign(b,{n:b.n||f.n,key:f.n,h:f.h,roles:[TOP],ban:false,mute:false})}};
+fix();
+const save=()=>{try{localStorage.setItem('martin2',JSON.stringify(db));localStorage.setItem('martin2-me',me)}catch(e){}};
+const hash=async(n,p)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('martin:'+n.toLowerCase()+':'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const U=id=>db.users.find(u=>u.id===id);
+const cur=()=>U(me);
+const srvOf=k=>k.includes('.')?+k.split('.')[0]:-1;
+const sec=k=>k.includes('.')?SEC[k.split('.')[1]]:GLOB[k];
+// права: уровень + свой сервер (команда проекта и выше действуют везде)
+const can=(lvl,s=-1)=>{const u=cur();return!!u&&!u.ban&&pw(u)>=lvl&&(pw(u)>=8||s<0||u.s===s||(lvl<=R[FMOD][2]&&u.roles.includes(FMOD)))};
+// полные права: основатель или администратор форума
+const owner=()=>{const u=cur();return!!u&&!u.ban&&(isBoss(u.id)||u.roles.includes(FADM))};
+const over=(t,lvl)=>{const u=cur(),o=U(t);return can(lvl,o.s)&&pw(o)<pw(u)};
+const ok=u=>u.ok||u.roles.includes(FADM)?'<span class="ok" title="Галочка">✓</span>':'';
+const nick=id=>{const u=U(id);return`<a ${paint(rank(u))} href="#u-${id}">${esc(u.n)}</a>${ok(u)}`};
+const ban=u=>(u.roles.length?[...u.roles].sort((a,b)=>lv(b)-lv(a)):[0]).map(pill).join('')+(u.ban?' <span class="tag">ЗАБАНЕН</span>':u.mute?' <span class="tag">МУТ</span>':'');
+const av=(u,b='')=>`<a class="av ${b}" style="--c:${R[rank(u)][1]}" href="#u-${u.id}" aria-label="Профиль ${esc(u.n)}">${/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u.img||'')?`<img class="pic" src="${u.img}" alt="">`:esc(u.n[0].toUpperCase())}</a>`;
+const when=a=>new Date(a).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const box=(h,b)=>`<div class="box"><h2>${h}</h2>${b}</div>`;
+const btn=(a,v,l)=>`<button data-a="${a}" data-v="${v}">${armed===a+v?'Точно?':l}</button>`;
+const log=t=>db.log.unshift({by:me,text:t,at:Date.now()});
+const form=(id,inner,label)=>`<form id="${id}">${inner}<button class="p">${label}</button></form>`;
+const notify=(to,text,link)=>{const u=U(to);if(u&&to!==me)(u.note=u.note||[]).unshift({from:me,text,link,at:Date.now(),read:false}),u.note.length=Math.min(u.note.length,50)};
+const unread=()=>(cur()?.note||[]).filter(n=>!n.read).length;
+function notes(){const u=cur();if(!u)return'<p>Войдите, чтобы видеть уведомления.</p>';const l=u.note||[],h=box('Уведомления',l.map(n=>`<a class="row ${n.read?'':'new'}" href="#${n.link}"><span class="grow"><b>${esc(U(n.from)?.n||'?')}</b> ${esc(n.text)}<br><span class="mut">${when(n.at)}</span></span></a>`).join('')||'<div class="note">Пока пусто.</div>');l.forEach(n=>n.read=true);save();return h}
+const TPL={cplp:'Ваш ник: \nНик нарушителя: \nДата и время: \nЧто произошло: \nДоказательства (ссылка): ',cpla:'Ваш ник: \nНик администратора: \nДата и время: \nСуть жалобы: \nДоказательства (ссылка): ',lead:'Ваш ник: \nФракция: \nИгровой опыт: \nПочему вы: ',adm:'Ваш ник: \nРеальный возраст: \nЧасовой пояс: \nСколько часов в день играете: \nПочему хотите в администрацию: ',bio:'Имя и фамилия: \nДата рождения: \nГород: \nХарактер: \nИстория: '};
+const fmt=x=>esc(x).split('\n').map(l=>l.startsWith('&#62;')?`<span class="q">${l.slice(5)}</span>`:l).join('\n');
+const cnt=id=>db.topics.reduce((s,t)=>s+t.posts.filter(p=>p.by===id).length,0);
+const rep=id=>db.topics.reduce((s,t)=>s+t.posts.reduce((a,p)=>a+(p.by===id&&p.l?p.l.length:0),0),0);
+const title=id=>{const n=cnt(id);return n>=100?'Ветеран':n>=20?'Житель':'Новичок'};
+let editing=-1;
+function inbox(){const u=cur();if(!u)return'<p>Войдите, чтобы читать сообщения.</p>';const l=(db.pm||[]).filter(m=>m.to===me||m.from===me);const h=box('Личные сообщения',l.map(m=>`<a class="row ${m.to===me&&!m.read?'new':''}" href="#u-${m.from===me?m.to:m.from}"><span class="grow"><b>${m.from===me?'Вы → '+esc(U(m.to).n):esc(U(m.from).n)+' → вам'}</b><br>${esc(m.text)}<br><span class="mut">${when(m.at)}</span></span></a>`).join('')||'<div class="note">Пока пусто. Напишите кому-нибудь из его профиля.</div>');l.forEach(m=>{if(m.to===me)m.read=true});save();return h}
+const mail=()=>(db.pm||[]).filter(m=>m.to===me&&!m.read).length;
+const writer=()=>{const u=cur();return!u?'Войдите, чтобы писать.':u.ban?'Ваш аккаунт забанен.':u.mute?'У вас мут: писать нельзя.':''};
+function node(k){const d=sec(k),l=db.topics.filter(t=>t.k===k),last=l.reduce((a,t)=>!a||t.at>a.at?t:a,null);
+return`<a class="row" href="#f-${k}"><span class="ico">${d[0]}</span><span class="grow"><b>${d[1]}</b><br><span class="mut">Тем: ${l.length} · Сообщений: ${l.reduce((s,t)=>s+t.posts.length,0)}${last?' · Последнее: '+esc(last.title):''}</span></span></a>`}
+const person=(u,extra='')=>`<div class="row">${av(u)}<span class="grow">${nick(u.id)}<br>${ban(u)}${extra}</span></div>`;
+function home(){return box('Поиск тем','<form id="search"><input id="q" placeholder="Название темы" aria-label="Поиск тем"></form><div id="found"></div>')+box('MARTIN RP — общий раздел',Object.keys(GLOB).map(node).join(''))+box('Игровые серверы',SRV.map((n,i)=>`<a class="row" href="#s-${i}"><span class="ico">${i+1}</span><span class="grow"><b>Сервер «${n}»</b><br><span class="mut">Тем: ${db.topics.filter(t=>srvOf(t.k)===i).length} · ${db.closed.includes(i)?'🔒 закрыт':'открыт'}</span></span></a>`).join(''))}
+function server(i){const st=db.users.filter(u=>pw(u)>=1&&(u.s===i||pw(u)>=8)).sort(byRank);
+return(can(8)?`<div class="acts">${btn('srv',i,db.closed.includes(i)?'Открыть сервер':'Закрыть сервер')}</div>`:'')+box(`Сервер «${SRV[i]}»${db.closed.includes(i)?' 🔒':''}`,Object.keys(SEC).map(k=>node(i+'.'+k)).join(''))+box('Администрация сервера',st.map(u=>person(u)).join(''))}
+function section(k){const d=sec(k),s=srvOf(k),l=db.topics.filter(t=>t.k===k).sort((a,b)=>(b.pin||0)-(a.pin||0)||b.at-a.at);
+let h=box(d[1],l.map(t=>`<a class="row" href="#t-${t.id}">${av(U(t.by)).replace(/^<a /,'<span ').replace(/href="[^"]*"/,'').replace(/<\/a>$/,'</span>')}<span class="grow">${t.st?`<span class="tag">${t.st}</span>`:''}<b>${t.pin?'📌 ':''}${t.lock?'🔒 ':''}${esc(t.title)}</b><br><span class="mut">${esc(U(t.by).n)} · ${when(t.at)}</span></span><span class="mut">${t.posts.length-1} отв.</span></a>`).join('')||'<div class="note">Тем пока нет.</div>');
+const no=writer()||(!can(d[2],s)?`Темы здесь создаёт ${R.find(r=>r[2]>=d[2])[0].toLowerCase()} и выше.`:'')||(db.closed.includes(s)&&!can(8)?'Сервер закрыт.':'');
+const key=k.split('.')[1],W=WHAT[key]||['Создать тему','Новая тема','Заголовок'];
+if(!cur())return`<div class="acts"><button class="p big-btn" data-a="needlogin" data-v="">Войдите, чтобы: ${W[0].toLowerCase()}</button></div>`+h;
+if(no)return`<p>${no}</p>`+h;
+if(!composing)return`<div class="acts"><button class="p big-btn" data-a="compose" data-v="">✍️ ${W[0]}</button></div>`+h;
+const fields=(TPL[key]||'').split('\n').map(x=>x.replace(/:\s*$/,'')).filter(Boolean);
+return box(W[1],form('new',`<label class="mut">Заголовок<input id="title" maxlength="90" required placeholder="${W[2]}"></label>`+(fields.length?fields.map(f=>{const long=/произошло|Суть|Почему|История|Опыт|опыт/.test(f);return`<label class="mut">${f}${long?`<textarea rows="4" maxlength="3000" required data-f="${f}"></textarea>`:`<input maxlength="200" required data-f="${f}" value="${f==='Ваш ник'?esc(cur().n):''}">`}</label>`}).join(''):'<label class="mut">Текст<textarea id="text" rows="7" required></textarea></label>'),'Отправить')+'<div class="note"><button data-a="compose" data-v="">Отмена</button></div>')+h}
+const WHAT={cplp:['Написать жалобу','Жалоба на игрока','Например: Жалоба на Ivan_Petrov'],cpla:['Написать жалобу','Жалоба на администратора','Например: Жалоба на администратора'],lead:['Подать заявление','Заявление на лидера','Например: Заявление на лидера ГИБДД'],adm:['Подать заявление','Заявление в администрацию','Например: Заявление от Ivan_Petrov'],bio:['Написать биографию','RP-биография','Например: Биография Ivan Petrov'],org:['Создать тему','Новая тема организации','Название организации'],trade:['Создать объявление','Новое объявление','Что продаёте или покупаете']};
+// модерация темы: в общих разделах — по уровню, на сервере — только свой сервер
+const tc=(t,l)=>can(l,srvOf(t.k));
+function topic(t){const d=sec(t.k),no=writer()||(t.lock&&!tc(t,2)?'Тема закрыта.':'');
+let a='';if(tc(t,2))a+=btn('lock',t.id,t.lock?'Открыть тему':'Закрыть тему');
+if(tc(t,3)){a+=btn('pin',t.id,t.pin?'Открепить':'Закрепить');if(d[3])a+=['Одобрено','Отказано','На рассмотрении'].map(x=>btn('st',x,x)).join('')}
+if(tc(t,4))a+=btn('delt',t.id,'Удалить тему');
+return`<div class="acts">${a}</div><p class="mut">Просмотров: ${t.views||0}</p>`+box(`${t.st?`<span class="tag">${t.st}</span>`:''}${t.lock?'🔒 ':''}${esc(t.title)}`,t.posts.map((p,i)=>{const u=U(p.by),own=p.by===me&&!writer()&&!(t.lock&&!tc(t,2));return`<div class="post"><div class="who">${av(u)}${nick(u.id)}${ban(u)}<span class="mut">${title(u.id)}<br>Сообщений: ${cnt(u.id)} · ❤ ${rep(u.id)}${u.demo?'<br>демо':''}</span></div><div class="txt"><div class="mut">${when(p.at)} · #${i+1}${p.ed?' · изменено':''}</div>${editing===i&&own?`<form id="edit" style="padding:0"><textarea id="etext" rows="4" required>${esc(p.text)}</textarea><button class="p">Сохранить</button></form>`:fmt(p.text)+(u.sig?`<div class="sig">${esc(u.sig)}</div>`:'')}<div><button class="small ${p.l?.includes(me)?'p':''}" data-a="like" data-v="${i}">❤ ${p.l?.length||0}</button>${no?'':`<button class="small" data-a="quote" data-v="${i}">Цитата</button>`}${own?`<button class="small" data-a="edit" data-v="${i}">Изменить</button>`:''}${i&&tc(t,2)&&(p.by===me||pw(u)<pw(cur()))?btn('delp',i,'Удалить'):''}</div></div></div>`}).join(''))+(no?`<p>${no}</p>`:box('Ответить',form('reply','<textarea id="text" rows="4" required placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>','Отправить')))}
+function profile(u){const m=cur(),mine=m&&m.id===u.id,posts=db.topics.reduce((s,t)=>s+t.posts.filter(p=>p.by===u.id).length,0);
+let h=box('Профиль',`<div class="row">${av(u,'big')}<span class="grow"><span style="font-size:20px">${nick(u.id)}</span><br>${ban(u)}<br><span class="mut">Сервер: ${pw(u)>=8?'все':SRV[u.s]} · Сообщений: ${posts} · Регистрация: ${when(u.at)}</span></span></div><div class="note" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(u.about||'О себе пока ничего.')}</div>`);
+h+=box('Достижения',`<div class="note">${title(u.id)} · Репутация: ❤ ${rep(u.id)}${cnt(u.id)?' · 🏅 Первое сообщение':''}${rep(u.id)>=10?' · ⭐ Любимец форума':''}${u.demo?' · <span class="tag">демо-участник</span>':''}</div>`);
+if(m&&!mine&&!writer())h+=box('Личное сообщение',form('pm','<textarea rows="3" required maxlength="1000" placeholder="Сообщение" aria-label="Личное сообщение"></textarea>','Отправить'));
+if(mine)h+='<div class="acts"><a href="#set">✏️ Редактировать профиль</a></div>';
+if(m&&!mine&&pw(m)>pw(u)){let a='';if(can(1,u.s))a+=btn('mute',u.id,u.mute?'Снять мут':'Выдать мут');if(can(4,u.s))a+=btn('ban',u.id,u.ban?'Разбанить':'Забанить');
+if(a)h+=box('Управление участником',`<div class="acts note">${a}</div>`)}
+if(owner()){let a='';if(!mine&&!isBoss(u.id))a+=`<div class="roleset">${R.map((r,i)=>i&&i!==TOP?`<button data-a="grant" data-v="${i}" class="${u.roles.includes(i)?'p':''}" style="border-color:${r[1]}">${u.roles.includes(i)?'✓ Снять: ':'+ '}${r[0]}</button>`:'').join('')}</div><label class="mut">Сервер <select id="usrv" data-u="${u.id}">${SRV.map((n,i)=>`<option value="${i}" ${u.s===i?'selected':''}>${n}</option>`).join('')}</select></label>`;
+a+=`<div class="roleset">${btn('check',u.id,u.ok?'Снять галочку':'✓ Выдать галочку')}</div>`;h+=box('Роли и галочка (полные права)',`<div class="note" style="display:flex;flex-direction:column;gap:10px">${a}</div>`)}
+const no=writer();
+h+=box('Стена профиля',(u.wall.map((p,i)=>`<div class="post"><div class="who">${av(U(p.by))}${nick(p.by)}</div><div class="txt"><div class="mut">${when(p.at)}</div>${esc(p.text)}${m&&(mine||p.by===me||(can(2,u.s)&&pw(U(p.by))<pw(m)))?`<div>${btn('delw',i,'Удалить')}</div>`:''}</div></div>`).join('')||'<div class="note">Сообщений пока нет.</div>')+(no?`<div class="note">${no}</div>`:form('wall',`<textarea id="text" rows="3" required maxlength="1000" placeholder="Написать ${mine?'на своей стене':esc(u.n)}" aria-label="Сообщение на стене"></textarea>`,'Написать')));
+return h}
+let flash='';
+function settings(){const u=cur();if(!u)return'<p>Войдите, чтобы открыть настройки.</p>';const m=flash;flash='';
+return(m?`<p role="status"><b>${m}</b></p>`:'')+box('Аватарка',`<div class="row">${av(u,'big')}<span class="grow"><label class="mut">Выберите картинку<input id="avfile" type="file" accept="image/*"></label>${u.img?'<button class="small" data-a="avdel" data-v="">Убрать аватарку</button>':''}</span></div>`)+box('Мой профиль',form('settings',`<label class="mut">Ник<input id="newnick" maxlength="20" required value="${esc(u.n)}"></label><label class="mut">О себе<textarea id="text" rows="3" maxlength="300">${esc(u.about)}</textarea></label><label class="mut">Подпись под сообщениями<input id="sig" maxlength="80" value="${esc(u.sig||'')}"></label><label class="mut">Мой сервер <select id="mysrv" ${pw(u)>=1?'disabled':''}>${SRV.map((n,i)=>`<option value="${i}" ${u.s===i?'selected':''}>${n}</option>`).join('')}</select></label>`,'Сохранить'))+(isBoss(u.id)?'':box('Смена пароля',form('pass2','<input id="old" type="password" required placeholder="Старый пароль" aria-label="Старый пароль"><input id="np" type="password" required minlength="6" placeholder="Новый пароль" aria-label="Новый пароль">','Сменить')))}
+const members=()=>box('Поиск участника','<form id="msearch"><input id="mq" placeholder="Ник" aria-label="Поиск участника"></form>')+box('Участники',[...db.users].sort(byRank).map(u=>person(u,` <span class="mut">${pw(u)>=8?'все серверы':SRV[u.s]}</span>`)).join(''));
+const roles=()=>box('Роли (сверху самая высокая)',`<div style="overflow-x:auto"><table><tr><th>Роль</th><th>Что даёт</th></tr>${[...ORDER].reverse().map(i=>`<tr><td>${pill(i)}</td><td>${R[i][3]}</td></tr>`).join('')}<tr><td><span class="ban" style="--c:#7d661a">✓ Галочка</span></td><td>Отдельная отметка у ника, выдаёт основатель или администратор форума</td></tr></table></div><div class="note mut">Ник окрашивается в цвет самой высокой роли. Роли выдают основатель и администратор форума в профиле участника.</div>`);
+function fresh(){const all=db.topics.flatMap(t=>t.posts.map(p=>({t,p}))).sort((a,b)=>b.p.at-a.p.at).slice(0,20);return box('Что нового',all.map(x=>`<div class="row">${av(U(x.p.by))}<span class="grow"><a href="#t-${x.t.id}"><b>${esc(x.t.title)}</b></a><br><span class="mut">${esc(U(x.p.by).n)} · ${when(x.p.at)}</span></span></div>`).join(''))}
+const journal=()=>can(3)?box('Журнал администрации',db.log.map(l=>`<div class="row"><span class="grow">${nick(l.by)}: ${esc(l.text)}<br><span class="mut">${when(l.at)}</span></span></div>`).join('')||'<div class="note">Действий пока нет.</div>'):'<p>Журнал виден с роли администратора.</p>';
+let at={p:'home'},menuOpen=false,composing=false;
+function route(){const h=location.hash.slice(1),i=h.indexOf('-'),p=i<0?h:h.slice(0,i),v=i<0?'':h.slice(i+1);at={p:p||'home',v};
+if((p==='t'&&!db.topics.some(t=>t.id===+v))||(p==='u'&&!U(+v))||(p==='f'&&!(sec(v)&&(!v.includes('.')||SRV[srvOf(v)])))||(p==='s'&&!SRV[+v]))at={p:'home'}}
+function render(){route();const u=cur(),{p,v}=at;
+$('account').innerHTML=u?`<div class="acc"><button class="chip" id="chip" aria-expanded="${menuOpen}">${av(u).replace(/^<a /,'<span ').replace(/ href="[^"]*"/,'').replace(/<\/a>$/,'</span>')}<span><span ${paint(rank(u))}>${esc(u.n)}</span>${ok(u)}</span> ▾</button><div class="menu" id="menu" ${menuOpen?'':'hidden'}><a href="#u-${u.id}">👤 Мой профиль</a><a href="#set">⚙️ Настройки</a><button data-a="out" data-v="">🚪 Выйти</button></div></div>`:`<form id="login" style="flex-direction:row;flex-wrap:wrap;padding:0"><input id="nick" style="width:190px" maxlength="20" required placeholder="Ник: Name_Surname" aria-label="Ник"><input id="pass" type="password" style="width:170px" required minlength="6" placeholder="Пароль" aria-label="Пароль"><button class="p">Войти / создать</button></form>`;
+const tabs=[['home','Форум'],['new','Что нового'],['members','Участники'],['roles','Роли']];if(can(3))tabs.push(['log','Журнал']);if(u)tabs.push(['pm','Сообщения'+(mail()?` (${mail()})`:'')],['notes','Уведомления'+(unread()?` (${unread()})`:'')],['u-'+u.id,'Мой профиль']);
+const h=location.hash.slice(1)||'home';$('nav').innerHTML=tabs.map(t=>`<a href="#${t[0]}" class="${h===t[0]?'on':''}">${t[1]}</a>`).join('');
+let c=['<a href="#home">Главная</a>'],body;const t=p==='t'?db.topics.find(x=>x.id===+v):null,k=t?t.k:p==='f'?v:null;
+if(k&&srvOf(k)>=0)c.push(`<a href="#s-${srvOf(k)}">${SRV[srvOf(k)]}</a>`);if(t)c.push(`<a href="#f-${k}">${sec(k)[1]}</a>`);
+body=p==='s'?server(+v):p==='f'?section(v):t?topic(t):p==='u'?profile(U(+v)):p==='members'?members():p==='new'?fresh():p==='roles'?roles():p==='log'?journal():p==='notes'?notes():p==='pm'?inbox():p==='set'?settings():home();
+$('crumbs').innerHTML=c.join(' › ');$('view').innerHTML=body;
+$('side').innerHTML=box('Статистика',`<div class="note">Тем: ${db.topics.length}<br>Сообщений: ${db.topics.reduce((s,t)=>s+t.posts.length,0)}<br>Участников: ${db.users.length}<br><span class="mut">Демо: всё хранится только в этом браузере.</span></div>`);online()}
+addEventListener('hashchange',()=>{closeMini();menuOpen=false;composing=false;armed='';editing=-1;seen();render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,n=+v;
+if(['delt','delp','delw','ban'].includes(a)&&armed!==a+v){armed=a+v;return render()}armed='';
+const t=db.topics.find(x=>x.id===+at.v&&at.p==='t'),u=at.p==='u'?U(+at.v):null;
+if(a==='out'){me=0;composing=false;if(at.p==='set')location.hash='home'}
+if(a==='needlogin'){const x=$('nick');if(x){x.scrollIntoView({block:'center'});x.focus()}return}
+if(a==='compose'){composing=!composing;return render()}
+if(a==='avdel'&&cur()){delete cur().img;flash='Аватарка убрана'}
+if(a==='like'&&t){if(cur()&&!cur().ban){const p=t.posts[n];if(p.by!==me){p.l=p.l||[];if(p.l.includes(me))p.l=p.l.filter(x=>x!==me);else{p.l.push(me);notify(p.by,'поставил лайк в теме «'+t.title+'»','t-'+t.id)}}}}
+if(a==='quote'&&t){const x=$('text');if(x){const p=t.posts[n];x.value+='> '+U(p.by).n+': '+p.text.replace(/\n/g,' ').slice(0,200)+'\n';x.focus()}return}
+if(a==='edit'&&t){editing=n;return render()}
+if(a==='srv'&&can(8)){const c=db.closed.includes(n);db.closed=c?db.closed.filter(x=>x!==n):[...db.closed,n];log((c?'открыл':'закрыл')+' сервер '+SRV[n])}
+if(t){if(a==='lock'&&tc(t,2)){t.lock=!t.lock;log((t.lock?'закрыл':'открыл')+' тему «'+t.title+'»')}
+if(a==='pin'&&tc(t,3)){t.pin=t.pin?0:1;log((t.pin?'закрепил':'открепил')+' «'+t.title+'»')}
+if(a==='st'&&tc(t,3)){t.st=v;t.lock=v!=='На рассмотрении';notify(t.by,'изменил статус темы «'+t.title+'»: '+v,'t-'+t.id);log(v+': «'+t.title+'»')}
+if(a==='delp'&&tc(t,2)){t.posts.splice(n,1);log('удалил сообщение в «'+t.title+'»')}
+if(a==='delt'&&tc(t,4)){db.topics=db.topics.filter(x=>x!==t);log('удалил тему «'+t.title+'»');save();location.hash='f-'+t.k;return}}
+if(u){if(a==='mute'&&over(u.id,1)){u.mute=!u.mute;log((u.mute?'выдал мут ':'снял мут ')+u.n)}
+if(a==='ban'&&over(u.id,4)){u.ban=!u.ban;log((u.ban?'забанил ':'разбанил ')+u.n)}
+if(a==='delw'){const p=u.wall[n];if(p&&cur()&&(u.id===me||p.by===me||(can(2,u.s)&&pw(U(p.by))<pw(cur()))))u.wall.splice(n,1)}
+if(owner()){if(a==='grant'&&!isBoss(u.id)&&u.id!==me&&n>0&&n!==TOP&&R[n]){const had=u.roles.includes(n);u.roles=had?u.roles.filter(x=>x!==n):[...u.roles,n];if(u.s<0)u.s=0;if(!had)notify(u.id,'выдал вам роль «'+R[n][0]+'»','u-'+u.id);log((had?'снял роль «':'выдал роль «')+R[n][0]+'» игроку '+u.n)}
+if(a==='check'){u.ok=!u.ok;if(u.ok)notify(u.id,'выдал вам галочку','u-'+u.id);log((u.ok?'выдал галочку ':'снял галочку ')+u.n)}}}
+save();render()});
+document.addEventListener('change',e=>{if(e.target.id!=='usrv'||!owner())return;const u=U(+e.target.dataset.u),v=+e.target.value;u.s=v;log('перевёл '+u.n+' на сервер '+SRV[v]);save();render()});
+document.addEventListener('submit',async e=>{e.preventDefault();const id=e.target.id;
+if(id==='search'||id==='msearch')return;
+if(id==='pass2'){const u=cur();if(!u||isBoss(me))return;if(await hash(u.key||u.n,$('old').value)!==u.h){$('old').value='';$('old').placeholder='Неверный пароль';return}u.h=await hash(u.key||u.n,$('np').value);save();render();return alert('Пароль изменён')}
+if(id==='login'){const n=$('nick').value.trim(),p=$('pass').value,bad=(el,m)=>{$(el).value='';$(el).placeholder=m};
+if(!/^[A-Za-zА-Яа-яЁё0-9_]{3,20}$/.test(n))return bad('nick','3–20 букв, цифр или _');if(/[A-Za-z]/.test(n)&&/[А-Яа-яЁё]/.test(n))return bad('nick','Только латиница или кириллица');if(p.length<6)return bad('pass','От 6 символов');
+let u=db.users.find(x=>x.n.toLowerCase()===n.toLowerCase())||db.users.find(x=>isBoss(x.id)&&x.key.toLowerCase()===n.toLowerCase());
+const h=await hash(u?u.key||u.n:n,p);
+if(u&&u.h!==h)return bad('pass','Неверный пароль');
+if(!u){u={id:Date.now(),n,h,roles:[],ok:false,s:0,at:Date.now(),about:'',wall:[]};db.users.push(u)}me=u.id;save();return render()}
+const u=cur(),now=Date.now();if(!u)return;
+if(id==='settings'){const n=$('newnick').value.trim(),low=n.toLowerCase(),fail=m=>{const x=$('newnick');x.setCustomValidity(m);x.reportValidity()};
+if(n!==u.n){if(u.ban||u.mute)return fail('С мутом или баном ник не меняется');
+if(!/^[A-Za-zА-Яа-яЁё0-9_]{3,20}$/.test(n))return fail('3–20 букв, цифр или _');if(/[A-Za-z]/.test(n)&&/[А-Яа-яЁё]/.test(n))return fail('Только латиница или кириллица');
+if(db.users.some(x=>x.id!==u.id&&(x.n.toLowerCase()===low||(isBoss(x.id)&&x.key.toLowerCase()===low))))return fail('Такой ник уже занят');
+u.key=u.key||u.n;u.n=n}
+if(!u.ban&&!u.mute){u.about=$('text').value.trim();u.sig=$('sig').value.trim()}if(pw(u)<1)u.s=+$('mysrv').value;flash='Сохранено ✓';save();return render()}
+const fs=[...e.target.querySelectorAll('[data-f]')];
+if(fs.some(x=>!x.value.trim()))return;
+const text=fs.length?fs.map(x=>x.dataset.f+': '+x.value.trim()).join('\n'):e.target.querySelector('textarea').value.trim();
+if(id==='edit'){const t=db.topics.find(x=>x.id===+at.v),p=t?.posts[editing];if(p&&p.by===me&&!writer()&&!(t.lock&&!tc(t,2))&&text){p.text=text;p.ed=1;editing=-1;save();render()}return}
+if(id==='pm'){if(writer()||!text||!U(+at.v))return;(db.pm=db.pm||[]).unshift({from:me,to:+at.v,text,at:now,read:false});save();render();return}
+{if(writer()||!text)return;
+if(id==='new'&&at.p==='f'){const d=sec(at.v),title=$('title').value.trim();if(!title||!can(d[2],srvOf(at.v))||(db.closed.includes(srvOf(at.v))&&!can(8)))return;
+db.topics.push({id:now,k:at.v,by:me,title,st:d[3]?'На рассмотрении':'',at:now,posts:[{by:me,text,at:now}]});composing=false;save();location.hash='t-'+now;return}
+if(id==='reply'){const t=db.topics.find(x=>x.id===+at.v);if(!t||(t.lock&&!tc(t,2)))return;[...new Set([t.by,...t.posts.map(p=>p.by)])].forEach(i=>notify(i,(i===t.by?'ответил в вашей теме «':'ответил в теме «')+t.title+'»','t-'+t.id));t.posts.push({by:me,text,at:now});t.at=now}
+if(id==='wall'){U(+at.v).wall.push({by:me,text,at:now});notify(+at.v,'написал на вашей стене','u-'+at.v)}}
+save();render()});
+document.addEventListener('input',e=>{if(e.target.id==='mq'){const q=e.target.value.toLowerCase();document.querySelectorAll('#view .box:last-child .row').forEach(x=>x.style.display=x.querySelector('.nick').textContent.toLowerCase().includes(q)?'':'none');return}
+if(e.target.id!=='q')return;const q=e.target.value.trim().toLowerCase();$('found').innerHTML=q?db.topics.filter(t=>t.title.toLowerCase().includes(q)).slice(0,10).map(t=>`<a class="row" href="#t-${t.id}"><span class="grow">${esc(t.title)}</span></a>`).join('')||'<div class="note">Ничего не найдено.</div>':''});
+addEventListener('storage',e=>{if(e.key!=='martin2'||!e.newValue)return;db=JSON.parse(e.newValue);fix();if(![...document.querySelectorAll('input,textarea')].some(x=>x.value!==x.defaultValue))render()});
+const seen=()=>{const h=location.hash.slice(1),t=h.startsWith('t-')&&db.topics.find(x=>x.id===+h.slice(2));if(t){t.views=(t.views||0)+1;save()}};
+const TAB=Math.random().toString(36).slice(2);
+const tabs_=()=>{try{const o=JSON.parse(localStorage.getItem('martin2-online'))||{};for(const k in o)if(Date.now()-o[k].at>90000)delete o[k];return o}catch(e){return{}}};
+function online(){const o=tabs_();o[TAB]={id:me,at:Date.now()};try{localStorage.setItem('martin2-online',JSON.stringify(o))}catch(e){}
+const ids=[...new Set(Object.values(o).map(x=>x.id))],real=ids.map(U).filter(Boolean),guest=ids.some(i=>!U(i)),bots=db.users.filter(u=>u.demo).sort(byRank);
+const item=u=>`<button class="nk" data-mini="${u.id}"><span ${paint(rank(u))}>${esc(u.n)}</span></button>${ok(u)}`;
+const line=l=>`<div class="line">${l.map((u,i)=>`<span>${item(u)}${i<l.length-1?',':''}</span>`).join('')}</div>`;
+const html=box(`Сейчас на форуме: ${real.length}${guest?' + гость':''}`,real.length?line(real):'<div class="note">Только гости.</div>')+box(`Демо-участники (для вида): ${bots.length}`,line(bots));
+if(html!==lastOnline)$('online').innerHTML=lastOnline=html}
+let lastOnline='';
+const closeMini=()=>$('mini').hidden=true;
+document.addEventListener('click',e=>{const n=e.target.closest('[data-mini]');
+if(!n){if(!e.target.closest('#mini'))closeMini();return}
+const u=U(+n.dataset.mini),m=$('mini');if(!u)return;
+m.innerHTML=`${av(u)}<span style="font-size:17px">${nick(u.id)}</span>${pill(rank(u))}<a href="#u-${u.id}">Открыть профиль</a>`;m.hidden=false;
+const r=n.getBoundingClientRect(),h=m.offsetHeight;
+m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(8,r.top-h-8)+'px'});
+document.addEventListener('click',e=>{const chip=e.target.closest('#chip');menuOpen=chip?!menuOpen:false;const m=$('menu');if(m){m.hidden=!menuOpen;$('chip').setAttribute('aria-expanded',menuOpen)}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeMini();menuOpen=false;const m=$('menu');if(m)m.hidden=true}});
+addEventListener('scroll',closeMini,{passive:true});
+document.addEventListener('input',e=>{if(e.target.id==='newnick')e.target.setCustomValidity('')});
+document.addEventListener('change',e=>{if(e.target.id!=='avfile')return;const f=e.target.files[0],u=cur();if(!f||!u||u.ban||u.mute)return;
+const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),d=Math.min(im.width,im.height);c.width=c.height=128;const x=c.getContext('2d');x.fillStyle='#201d2b';x.fillRect(0,0,128,128);x.drawImage(im,(im.width-d)/2,(im.height-d)/2,d,d,0,0,128,128);u.img=c.toDataURL('image/jpeg',.85);flash='Аватарка обновлена ✓';save();render()};im.onerror=()=>{flash='Не получилось открыть картинку';render()};im.src=fr.result};fr.readAsDataURL(f)});
+addEventListener('pagehide',()=>{const o=tabs_();delete o[TAB];try{localStorage.setItem('martin2-online',JSON.stringify(o))}catch(e){}});
+setInterval(online,5000);
+for(let i=0;i<24;i++){const f=document.createElement('i'),t=10+Math.random()*10;f.textContent=i%3?'•':'❄';f.style.cssText=`left:${(i+Math.random())*100/24}%;font-size:${9+Math.random()*8}px;opacity:${.35+Math.random()*.4};animation-duration:${t}s;animation-delay:-${Math.random()*t}s`;$('snow')?.append(f)}
+const FB='https://martin-rp-default-rtdb.firebaseio.com';
+
+const pushDb=()=>fetch(FB+'/db.json',{method:'PUT',body:JSON.stringify(db)}).catch(()=>{});
+const pullDb=async()=>{try{const r=await fetch(FB+'/db.json'),d=await r.json();if(d&&d.users){db=d;fix();localStorage.setItem('martin2',JSON.stringify(db));if(![...document.querySelectorAll('input,textarea')].some(x=>x.value!==x.defaultValue))render()}}catch(e){}};
+document.addEventListener('submit',()=>setTimeout(pushDb,100));
+document.addEventListener('click',e=>{if(e.target.closest('button[data-a]'))setTimeout(pushDb,100)});
+document.addEventListener('change',e=>{if(e.target.id==='usrv'||e.target.id==='avfile')setTimeout(pushDb,300)});
+setInterval(pullDb,3000);pullDb();seen();render();
+</script>
+
+</body>
+</html>
