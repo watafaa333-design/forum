@@ -297,7 +297,8 @@ const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{con
 addEventListener('pagehide',()=>{const o=tabs_();delete o[TAB];try{localStorage.setItem('martin2-online',JSON.stringify(o))}catch(e){}});
 setInterval(online,5000);
 for(let i=0;i<24;i++){const f=document.createElement('i'),t=10+Math.random()*10;f.textContent=i%3?'•':'❄';f.style.cssText=`left:${(i+Math.random())*100/24}%;font-size:${9+Math.random()*8}px;opacity:${.35+Math.random()*.4};animation-duration:${t}s;animation-delay:-${Math.random()*t}s`;$('snow')?.append(f)}
-const FB = 'https://' + 'https://firebaseio.com';
+const FB = ['https://martin-rp', '-default-rtdb.', 'firebaseio.com', '/db.json'].join('');
+
 
 const pushDb = () => {
   fetch(FB, {
