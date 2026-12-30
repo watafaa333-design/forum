@@ -297,52 +297,12 @@ const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{con
 addEventListener('pagehide',()=>{const o=tabs_();delete o[TAB];try{localStorage.setItem('martin2-online',JSON.stringify(o))}catch(e){}});
 setInterval(online,5000);
 for(let i=0;i<24;i++){const f=document.createElement('i'),t=10+Math.random()*10;f.textContent=i%3?'•':'❄';f.style.cssText=`left:${(i+Math.random())*100/24}%;font-size:${9+Math.random()*8}px;opacity:${.35+Math.random()*.4};animation-duration:${t}s;animation-delay:-${Math.random()*t}s`;$('snow')?.append(f)}
-const FB = ['https://martin-rp', '-default-rtdb.', 'firebaseio.com', '/db.json'].join('');
+let okSync=0;const URL_DB='https://firebaseio.com';
+const sendData=()=>{if(okSync)fetch(URL_DB,{method:'PUT',body:JSON.stringify(db)}).catch(()=>{})};
+const loadData=async()=>{try{const res=await fetch(URL_DB),val=await res.json();if(val&&Array.isArray(val.users)){val.users=val.users.filter(u=>!u.demo);db=Object.assign(seed(),val);fix();save();render()}okSync=1}catch(e){}};
+document.addEventListener('submit',()=>setTimeout(sendData,150));document.addEventListener('click',e=>{if(e.target.closest('button[data-a]'))setTimeout(sendData,150)});document.addEventListener('change',e=>{if(e.target.id==='usrv')setTimeout(sendData,150)});
+seen();render();loadData().then(()=>{sendData();setInterval(loadData,5000)});
 
-
-const pushDb = () => {
-  fetch(FB, {
-    method: 'PUT',
-    body: JSON.stringify(db)
-  }).catch(() => {});
-};
-
-const pullDb = async () => {
-  try {
-    const r = await fetch(FB);
-    const d = await r.json();
-    if (d && d.users) {
-      db = Object.assign(seed(), d);
-      fix();
-      save();
-      if (![...document.querySelectorAll('input,textarea')].some(x => x.value !== x.defaultValue)) {
-        render();
-      }
-    }
-  } catch (e) {}
-};
-
-document.addEventListener('submit', () => {
-  setTimeout(pushDb, 150);
-});
-
-document.addEventListener('click', e => {
-  if (e.target.closest('button[data-a]')) {
-    setTimeout(pushDb, 150);
-  }
-});
-
-document.addEventListener('change', e => {
-  if (e.target.id === 'usrv') {
-    setTimeout(pushDb, 150);
-  }
-});
-
-demo();
-seen();
-render();
-pullDb();
-setInterval(pullDb, 5000);
 
 </script>
 
